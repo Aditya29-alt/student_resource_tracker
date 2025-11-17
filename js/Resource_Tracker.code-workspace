@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../project2"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Resource_Tracker"
+	}
+}

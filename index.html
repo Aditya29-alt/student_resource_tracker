@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Resource Tracker</title>
+<link rel="stylesheet" href="css/index.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- LOGIN BOX -->
+  <div id="loginBox" class="box">
+    <h2>Student Resource Tracker</h2>
+    <p class="sub">Sign in to continue</p>
+
+    <select id="role" class="input">
+      <option value="student">Student Login</option>
+      <option value="admin">Admin Login</option>
+    </select>
+
+    <input type="text" id="username" class="input" placeholder="Username">
+    <input type="password" id="password" class="input" placeholder="Password">
+    <button class="btn" onclick="login()">Login</button>
+    <p id="error" class="error"></p>
+
+    <p class="switch">Don't have an account? <span onclick="showSignup()">Sign up</span></p>
+  </div>
+
+  <!-- SIGNUP BOX -->
+  <div id="signupBox" class="box hidden">
+    <h2>Create Account</h2>
+    <p class="sub">Sign up to continue</p>
+
+    <input type="text" id="newUser" class="input" placeholder="Username">
+    <input type="password" id="newPass" class="input" placeholder="Password">
+    <button class="btn" onclick="signup()">Sign Up</button>
+    <p id="signupError" class="error"></p>
+
+    <p class="switch">Already have an account? <span onclick="showLogin()">Login</span></p>
+  </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
+
+

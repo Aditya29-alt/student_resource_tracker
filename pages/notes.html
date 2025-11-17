@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes - Student Resources Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📚 Student Portal</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="notes.html" class="active">Notes</a></li>
+                <li><a href="assignments.html">Assignments</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="study-materials.html">Study Materials</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Study Notes</h1>
+            <p>Comprehensive notes for all your subjects</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <select id="subjectFilter" class="filter-select">
+                    <option value="all">All Subjects</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="English">English</option>
+                    <option value="Biology">Biology</option>
+                </select>
+                <input type="text" id="searchNotes" class="filter-search" placeholder="Search notes...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Grid -->
+    <section class="resources-section">
+        <div class="container">
+            <div class="resource-grid" id="notesGrid">
+                <!-- Notes will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Student Resources Portal</h3>
+                    <p>Your one-stop destination for all academic resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="notes.html">Notes</a></li>
+                        <li><a href="assignments.html">Assignments</a></li>
+                        <li><a href="pyqs.html">PYQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Subjects</h4>
+                    <ul>
+                        <li>Mathematics</li>
+                        <li>Physics</li>
+                        <li>Chemistry</li>
+                        <li>Computer Science</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Student Resources Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/pages.js"></script>
+    <script>
+        // Load notes when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadNotes();
+            setupFilters();
+        });
+
+        function loadNotes() {
+            const notes = filterByType('Notes');
+            displayResources(notes, 'notesGrid');
+        }
+
+        function setupFilters() {
+            const subjectFilter = document.getElementById('subjectFilter');
+            const searchInput = document.getElementById('searchNotes');
+
+            if (subjectFilter) {
+                subjectFilter.addEventListener('change', function() {
+                    filterNotes();
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterNotes();
+                });
+            }
+        }
+
+        function filterNotes() {
+            const subject = document.getElementById('subjectFilter').value;
+            const searchQuery = document.getElementById('searchNotes').value.toLowerCase();
+            
+            let filtered = filterByType('Notes');
+            
+            if (subject !== 'all') {
+                filtered = filtered.filter(note => note.subject === subject);
+            }
+            
+            if (searchQuery) {
+                filtered = filtered.filter(note => 
+                    note.title.toLowerCase().includes(searchQuery) ||
+                    note.description.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            displayResources(filtered, 'notesGrid');
+        }
+    </script>
+</body>
+</html>
+

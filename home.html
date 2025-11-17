@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Resource Tracker - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📚 Student Portal</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="pages/notes.html">Notes</a></li>
+                <li><a href="pages/assignments.html">Assignments</a></li>
+                <li><a href="pages/pyqs.html">PYQs</a></li>
+                <li><a href="pages/study-materials.html">Study Materials</a></li>
+                <li><a href="pages/favorites.html">Favorites</a></li>
+                <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+                <li><button id="darkModeToggle" class="dark-mode-btn">🌙</button></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero-title">Welcome to Your Learning Hub</h2>
+            <p class="hero-subtitle">Access all your study resources in one place</p>
+            
+            <!-- Advanced Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search for notes, assignments, PYQs...">
+                <button class="search-btn" onclick="handleSearch()">🔍 Search</button>
+            </div>
+
+            <!-- Advanced Filters -->
+            <div class="advanced-filters" id="advancedFilters" style="display: none;">
+                <select id="filterType" class="filter-select">
+                    <option value="">All Types</option>
+                    <option value="Notes">Notes</option>
+                    <option value="Assignment">Assignments</option>
+                    <option value="PYQ">PYQs</option>
+                    <option value="Study Material">Study Materials</option>
+                </select>
+                <select id="filterSubject" class="filter-select">
+                    <option value="">All Subjects</option>
+                </select>
+                <input type="text" id="filterTags" class="filter-input" placeholder="Tags (comma separated)">
+                <button class="filter-btn" onclick="applyFilters()">Apply Filters</button>
+                <button class="filter-btn" onclick="clearFilters()">Clear</button>
+            </div>
+            <button class="toggle-filters-btn" onclick="toggleAdvancedFilters()">Advanced Filters ▼</button>
+        </div>
+    </section>
+
+    <!-- Upload Section (for authenticated users) -->
+    <section class="upload-section">
+        <div class="container">
+            <button class="upload-btn" onclick="showUploadModal()">📤 Upload Resource</button>
+        </div>
+    </section>
+
+    <!-- Quick Access Sections -->
+    <section class="quick-access">
+        <div class="container">
+            <h2 class="section-title">Quick Access</h2>
+            <div class="category-grid">
+                <a href="pages/notes.html" class="category-card">
+                    <div class="card-icon">📝</div>
+                    <h3>Notes</h3>
+                    <p>Comprehensive study notes for all subjects</p>
+                </a>
+                <a href="pages/assignments.html" class="category-card">
+                    <div class="card-icon">📋</div>
+                    <h3>Assignments</h3>
+                    <p>All your assignments and solutions</p>
+                </a>
+                <a href="pages/pyqs.html" class="category-card">
+                    <div class="card-icon">📖</div>
+                    <h3>PYQs</h3>
+                    <p>Previous Year Question Papers</p>
+                </a>
+                <a href="pages/study-materials.html" class="category-card">
+                    <div class="card-icon">📚</div>
+                    <h3>Study Materials</h3>
+                    <p>Additional resources and reference materials</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Grid -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">All Resources</h2>
+            <div class="resource-grid" id="resourcesGrid">
+                <div class="loading">Loading resources...</div>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeUploadModal()">&times;</span>
+            <h2>Upload Resource</h2>
+            <form id="uploadForm" onsubmit="handleUpload(event)">
+                <input type="text" id="uploadTitle" class="input" placeholder="Title" required>
+                <textarea id="uploadDescription" class="input" placeholder="Description" required></textarea>
+                <select id="uploadType" class="input" required>
+                    <option value="">Select Type</option>
+                    <option value="Notes">Notes</option>
+                    <option value="Assignment">Assignment</option>
+                    <option value="PYQ">PYQ</option>
+                    <option value="Study Material">Study Material</option>
+                </select>
+                <input type="text" id="uploadSubject" class="input" placeholder="Subject" required>
+                <input type="text" id="uploadTags" class="input" placeholder="Tags (comma separated)">
+                <input type="file" id="uploadFile" class="input" required>
+                <button type="submit" class="btn">Upload</button>
+                <p id="uploadError" class="error"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Student Resources Portal</h3>
+                    <p>Your one-stop destination for all academic resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="pages/notes.html">Notes</a></li>
+                        <li><a href="pages/assignments.html">Assignments</a></li>
+                        <li><a href="pages/pyqs.html">PYQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="pages/favorites.html">My Favorites</a></li>
+                        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Student Resources Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

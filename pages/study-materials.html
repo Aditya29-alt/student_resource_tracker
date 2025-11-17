@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials - Student Resources Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📚 Student Portal</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="assignments.html">Assignments</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="study-materials.html" class="active">Study Materials</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Study Materials</h1>
+            <p>Additional resources and reference materials</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <select id="subjectFilter" class="filter-select">
+                    <option value="all">All Subjects</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="English">English</option>
+                    <option value="Biology">Biology</option>
+                </select>
+                <input type="text" id="searchMaterials" class="filter-search" placeholder="Search materials...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Grid -->
+    <section class="resources-section">
+        <div class="container">
+            <div class="resource-grid" id="materialsGrid">
+                <!-- Study materials will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Student Resources Portal</h3>
+                    <p>Your one-stop destination for all academic resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="notes.html">Notes</a></li>
+                        <li><a href="assignments.html">Assignments</a></li>
+                        <li><a href="pyqs.html">PYQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Subjects</h4>
+                    <ul>
+                        <li>Mathematics</li>
+                        <li>Physics</li>
+                        <li>Chemistry</li>
+                        <li>Computer Science</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Student Resources Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/pages.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMaterials();
+            setupFilters();
+        });
+
+        function loadMaterials() {
+            const materials = filterByType('Study Material');
+            displayResources(materials, 'materialsGrid');
+        }
+
+        function setupFilters() {
+            const subjectFilter = document.getElementById('subjectFilter');
+            const searchInput = document.getElementById('searchMaterials');
+
+            if (subjectFilter) {
+                subjectFilter.addEventListener('change', function() {
+                    filterMaterials();
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterMaterials();
+                });
+            }
+        }
+
+        function filterMaterials() {
+            const subject = document.getElementById('subjectFilter').value;
+            const searchQuery = document.getElementById('searchMaterials').value.toLowerCase();
+            
+            let filtered = filterByType('Study Material');
+            
+            if (subject !== 'all') {
+                filtered = filtered.filter(material => material.subject === subject);
+            }
+            
+            if (searchQuery) {
+                filtered = filtered.filter(material => 
+                    material.title.toLowerCase().includes(searchQuery) ||
+                    material.description.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            displayResources(filtered, 'materialsGrid');
+        }
+    </script>
+</body>
+</html>
+

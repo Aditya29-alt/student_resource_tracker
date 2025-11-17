@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites - Student Resource Tracker</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📚 Student Portal</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../home.html">Home</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="assignments.html">Assignments</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="study-materials.html">Study Materials</a></li>
+                <li><a href="favorites.html" class="active">Favorites</a></li>
+                <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+                <li><button id="darkModeToggle" class="dark-mode-btn">🌙</button></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Favorites</h1>
+            <p>Your bookmarked resources</p>
+        </div>
+    </section>
+
+    <!-- Resources Grid -->
+    <section class="resources-section">
+        <div class="container">
+            <div class="resource-grid" id="favoritesGrid">
+                <div class="loading">Loading favorites...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Student Resources Portal</h3>
+                    <p>Your one-stop destination for all academic resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../home.html">Home</a></li>
+                        <li><a href="notes.html">Notes</a></li>
+                        <li><a href="assignments.html">Assignments</a></li>
+                        <li><a href="pyqs.html">PYQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Student Resources Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        // Load favorites
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadFavorites();
+        });
+
+        async function loadFavorites() {
+            const grid = document.getElementById('favoritesGrid');
+            if (!grid) return;
+
+            try {
+                const response = await favoritesAPI.getAll();
+                
+                if (response && response.ok) {
+                    const favorites = response.data.favorites;
+                    
+                    if (favorites.length === 0) {
+                        grid.innerHTML = '<div class="empty-state"><p>No favorites yet. Start adding resources to your favorites!</p></div>';
+                        return;
+                    }
+
+                    grid.innerHTML = favorites.map(fav => {
+                        const resource = fav.resourceId;
+                        if (!resource) return '';
+                        
+                        return `
+                            <div class="resource-card">
+                                <div class="resource-card-header">
+                                    <span class="resource-type">${resource.type}</span>
+                                    <button class="favorite-btn favorited" onclick="removeFavorite('${resource._id}')">
+                                        ⭐
+                                    </button>
+                                </div>
+                                <h4>${resource.title}</h4>
+                                <p>${resource.description}</p>
+                                <div class="resource-meta">
+                                    <span class="resource-subject">${resource.subject}</span>
+                                    <span>${formatDate(resource.createdAt)}</span>
+                                </div>
+                                <div class="resource-actions">
+                                    <button class="download-btn" onclick="downloadResource('${resource._id}')">
+                                        📥 Download (${resource.downloadCount || 0})
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    grid.innerHTML = '<div class="error">Failed to load favorites</div>';
+                }
+            } catch (error) {
+                console.error('Error loading favorites:', error);
+                grid.innerHTML = '<div class="error">Error loading favorites</div>';
+            }
+        }
+
+        async function removeFavorite(resourceId) {
+            try {
+                const response = await favoritesAPI.remove(resourceId);
+                if (response && response.ok) {
+                    await loadFavorites();
+                }
+            } catch (error) {
+                console.error('Remove favorite error:', error);
+            }
+        }
+
+        async function downloadResource(resourceId) {
+            try {
+                const response = await downloadsAPI.download(resourceId);
+                if (response && response.ok) {
+                    await loadFavorites();
+                } else {
+                    alert('Failed to download resource');
+                }
+            } catch (error) {
+                console.error('Download error:', error);
+                alert('Error downloading resource');
+            }
+        }
+    </script>
+</body>
+</html>
+
+
